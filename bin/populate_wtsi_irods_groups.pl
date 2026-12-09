@@ -106,6 +106,7 @@ my $iga = WTSI::NPG::iRODS::GroupAdmin->new(dry_run => $dry_run);
 
 my @public = $iga->lg(q(public));
 $log->info('The iRODS public group has ', scalar @public, ' members');
+@public or $log->logcroak('iRODS public group membership found to be empty!');
 $log->debug('iRODS public group membership: ', join q(, ), @public);
 my %public;
 foreach my$id (@public){ my($p)=split /\#/smx,$id; push @{$public{$p}||=[]}, $id;}
